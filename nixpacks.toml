@@ -12,6 +12,32 @@ nixPkgs = [
   "php74Extensions.json",
   "php74Extensions.tokenizer"
 ]
+# nixpacks.toml — for CodeIgniter 3 + PHP 7.4.33
+
+[phases.setup]
+# Use an old nixpkgs snapshot that still supports PHP 7.4
+nixpkgsArchive = "https://github.com/NixOS/nixpkgs/archive/5b7cd1e73c83b28f54e6b3b826bfe2f2a96dfba7.tar.gz"
+
+# Install PHP 7.4 and necessary extensions
+packages = [
+  "php74",
+  "php74Extensions.curl",
+  "php74Extensions.mbstring",
+  "php74Extensions.mysqli",
+  "php74Extensions.pdo_mysql",
+  "php74Extensions.zip",
+  "php74Extensions.session"
+]
+
+[phases.build]
+# If you use Composer (optional)
+cmds = [
+  "if [ -f composer.json ]; then composer install --no-dev --optimize-autoloader; fi"
+]
+
+[start]
+# Start a simple built-in PHP server for CodeIgniter
+cmd = "php -S 0.0.0.0:8080 -t ."
 
 [phases.build]
 # Optional: run composer install if your CodeIgniter 3 project uses Composer
