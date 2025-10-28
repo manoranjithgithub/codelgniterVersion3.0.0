@@ -36,6 +36,9 @@
  * @filesource
  */
 
+// Load custom error configuration
+require_once __DIR__.'/application/config/config_override.php';
+
 /*
  *---------------------------------------------------------------
  * APPLICATION ENVIRONMENT
