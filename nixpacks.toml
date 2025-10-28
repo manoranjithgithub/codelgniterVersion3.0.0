@@ -1,0 +1,29 @@
+# nixpacks.toml
+
+[phases.setup]
+# Install PHP 7.4 and required extensions
+nixPkgs = [
+  "php74",
+  "php74Extensions.curl",
+  "php74Extensions.mbstring",
+  "php74Extensions.pdo",
+  "php74Extensions.pdo_mysql",
+  "php74Extensions.xml",
+  "php74Extensions.json",
+  "php74Extensions.tokenizer"
+]
+
+[phases.build]
+# Optional: run composer install if your CodeIgniter 3 project uses Composer
+cmds = [
+  "echo 'Setting up CodeIgniter 3 environment...'",
+  "if [ -f composer.json ]; then composer install --no-dev --optimize-autoloader; fi"
+]
+
+[start]
+# Start the CodeIgniter 3 application using PHP’s built-in web server
+cmd = "php -S 0.0.0.0:8080 -t public"
+
+[variables]
+# Optional environment variable (e.g., for production environment)
+CI_ENV = "production"
